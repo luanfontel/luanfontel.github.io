@@ -325,3 +325,12 @@ mark {
   background: var(--sun); color: var(--ink);
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
+
+/* destaque de países */
+.stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); }
+.stats__wide dd { font-size: 32px; padding-top: 6px; letter-spacing: .02em; }
+@media (max-width: 600px) {
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stats__wide { grid-column: 1 / -1; }
+  .stats__wide dd { font-size: 30px; }
+}
