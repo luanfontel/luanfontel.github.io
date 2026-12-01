@@ -384,3 +384,40 @@ mark {
 
 .footer { padding-bottom: 96px; }
 @media (min-width: 601px) { .footer { padding-bottom: 40px; } .footer__inner { padding-right: 70px; } }
+
+/* trabalhos em destaque */
+#trabalhos { padding-top: clamp(80px, 10vw, 140px); }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 10px; }
+.video { margin: 0; }
+.video__play, .video iframe {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+  border: 0; padding: 0; border-radius: var(--radius); overflow: hidden;
+  background: var(--green); cursor: pointer;
+}
+.video__play img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.video__play:hover img { transform: scale(1.05); }
+.video__btn {
+  position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--sun); color: var(--ink);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .5); transition: transform .25s;
+}
+.video__play:hover .video__btn { transform: scale(1.1); }
+.video__btn svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+.video figcaption, .linkcard__body { padding: 16px 4px 0; }
+.video figcaption .project__tag, .linkcard .project__tag { color: var(--orange); }
+.video h3, .linkcard h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; text-transform: uppercase; color: var(--green); }
+.video p { margin: 4px 0 0; color: var(--muted); }
+
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; }
+.linkcard { display: block; text-decoration: none; }
+.linkcard__img { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--green); }
+.linkcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.linkcard:hover .linkcard__img img { transform: scale(1.05); }
+.linkcard__img--brand { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 20px; }
+.linkcard__img--brand img { width: 34%; height: auto; object-fit: contain; }
+.linkcard__img--brand span { font-family: var(--display); font-size: clamp(30px, 3vw, 44px); line-height: .95; text-transform: uppercase; color: var(--cream); }
+.linkcard__go { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 14px; color: var(--green); border-bottom: 2px solid var(--sun); }
+.linkcard:hover .linkcard__go { color: var(--orange); }
+
+@media (max-width: 960px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .videos, .links { grid-template-columns: minmax(0, 1fr); } }
