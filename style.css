@@ -306,3 +306,22 @@ mark {
   .label { letter-spacing: .16em; font-size: 11px; }
   .about__text p { font-size: 16px; }
 }
+
+/* nova foto (retrato vertical) */
+.about__card img { aspect-ratio: 4 / 5; object-position: 50% 42%; }
+
+/* setores atendidos */
+.sectors { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 4px 0 24px; }
+.sectors li {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 9px 18px 9px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .35); border: 1.5px solid var(--line);
+  font-weight: 600; font-size: 15px; color: var(--green);
+  transition: background .25s, color .25s, transform .25s;
+}
+.sectors li:hover { background: var(--green); color: var(--cream); transform: translateY(-2px); }
+.sectors svg {
+  width: 34px; height: 34px; padding: 7px; border-radius: 50%;
+  background: var(--sun); color: var(--ink);
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
