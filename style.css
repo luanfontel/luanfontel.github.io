@@ -365,3 +365,22 @@ mark {
   .footer__inner { flex-direction: column; text-align: center; gap: 22px; }
   .social { order: -1; }
 }
+
+/* topo sem o selo: texto ocupa a largura */
+.hero__grid { grid-template-columns: minmax(0, 1fr); }
+.hero .lead { max-width: 760px; }
+
+/* rodapé claro com bolinhas verdes e ícones amarelos */
+.footer { background: var(--cream); color: var(--green); border-top: 1.5px solid var(--line); padding: 40px 0; }
+.footer a:hover { color: var(--orange); }
+.social { gap: 14px; }
+.social a {
+  width: 54px; height: 54px; border: 0;
+  background: var(--green); color: var(--sun);
+  box-shadow: 0 8px 18px -10px rgba(43, 63, 41, .7);
+}
+.social a:hover { background: var(--green-cap); color: var(--sun); transform: translateY(-4px) scale(1.05); }
+.social svg { width: 23px; height: 23px; }
+
+.footer { padding-bottom: 96px; }
+@media (min-width: 601px) { .footer { padding-bottom: 40px; } .footer__inner { padding-right: 70px; } }
