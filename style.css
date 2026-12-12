@@ -421,3 +421,21 @@ mark {
 
 @media (max-width: 960px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .videos, .links { grid-template-columns: minmax(0, 1fr); } }
+
+/* links para as landing pages de segmento */
+.seglinks { margin-top: 48px; }
+.seglinks__title { font-weight: 600; font-size: 18px; margin: 0 0 16px; }
+.seglinks__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.seglink {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 18px 20px; border-radius: 16px; text-decoration: none;
+  background: var(--green); color: var(--cream);
+  transition: transform .25s, background .25s;
+}
+.seglink strong { font-family: var(--display); font-weight: 400; font-size: 24px; text-transform: uppercase; color: var(--cream); }
+.seglink span { font-stretch: 125%; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+.seglink i { margin-left: auto; font-style: normal; font-size: 20px; color: var(--sun); transition: transform .25s; }
+.seglink:hover { transform: translateY(-3px); background: var(--green-cap); }
+.seglink:hover i { transform: translateX(4px); }
+@media (max-width: 960px) { .seglinks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .seglinks__grid { grid-template-columns: minmax(0, 1fr); } }
