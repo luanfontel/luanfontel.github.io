@@ -112,3 +112,103 @@
   .lp-case__text p { font-size: 16px; }
   .deliver li { font-size: 20px; }
 }
+
+/* ==========================================================
+   Mobile first: ajustes para celular (até 600px)
+   ========================================================== */
+.lp-bar, .lp-nav__back-m { display: none; }
+
+@media (max-width: 600px) {
+  /* menos rolagem: seções mais compactas */
+  .lp .section { padding: 56px 0; }
+  .lp .section--tight { padding-top: 0; }
+  .lp .title { font-size: 40px; margin-bottom: 20px; }
+  .lp .label { margin-bottom: 14px; }
+  .lp .watermark { display: none; }
+
+  /* nav: seta de voltar e sem botão duplicado de WhatsApp */
+  .lp-nav { padding: 10px 16px; }
+  .lp-nav .btn--small { display: none; }
+  .lp-nav__back-m {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    border: 1.5px solid var(--line); text-decoration: none; font-size: 20px; color: var(--green);
+  }
+
+  /* barra fixa de contato no rodapé da tela */
+  .lp .wa-float { display: none; }
+  .lp-bar {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 70; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px; border-radius: 999px;
+    background: var(--sun); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 16px;
+    box-shadow: 0 12px 30px -10px rgba(35, 34, 32, .55);
+  }
+  .lp-bar .wa-icon { width: 22px; height: 22px; }
+  .lp .footer { padding-bottom: 110px; }
+
+  /* hero */
+  .lp-hero { padding: 36px 0 48px; }
+  .lp-hero .display { font-size: 46px; margin-bottom: 20px; }
+  .lp-hero .lead { font-size: 16px; margin-bottom: 24px; }
+  .lp-hero .hero__cta { display: none; }
+  .lp-hero .stats { margin-top: 0; }
+
+  /* case */
+  .lp-case { gap: 28px; }
+  .lp-case__card { padding: 24px 22px; }
+  .lp-case__icon { width: 52px; height: 52px; padding: 12px; }
+  .lp-case__kicker { margin: 16px 0 8px; }
+  .deliver li { font-size: 18px; padding: 12px 0; }
+  .deliver .check { width: 22px; height: 22px; }
+
+  /* trabalhos */
+  .videos, .links { gap: 18px; }
+  .links { margin-top: 0; }
+  .video h3, .linkcard h3 { font-size: 24px; }
+  .video__btn { width: 60px; height: 60px; }
+
+  /* pilares 360: grade 2x2 compacta */
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pillars li { padding: 16px 14px; }
+  .pillars h3 { font-size: 22px; margin: 6px 0 6px; }
+  .pillars p { font-size: 13px; line-height: 1.45; }
+
+  /* outros segmentos: carrossel de arrastar para o lado */
+  .seg-grid {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -16px; padding: 4px 16px 14px; scrollbar-width: none;
+  }
+  .seg-grid::-webkit-scrollbar { display: none; }
+  .seg-grid .seg-card { flex: 0 0 78%; scroll-snap-align: start; padding: 20px 18px; }
+  .seg-card h3 { font-size: 22px; }
+  .seg-icon { width: 44px; height: 44px; padding: 10px; }
+
+  /* página geral: lista vertical compacta (ícone + texto) */
+  .seg-grid--3 { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; margin: 0; padding: 0; gap: 10px; }
+  .seg-grid--3 .seg-card {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 4px;
+    align-items: start; padding: 16px;
+  }
+  .seg-grid--3 .seg-card .seg-icon { grid-row: span 3; }
+  .seg-grid--3 .seg-card .project__tag { margin: 0; font-size: 9px; }
+  .seg-grid--3 .seg-card h3 { font-size: 20px; }
+  .seg-grid--3 .seg-card .linkcard__go { font-size: 13px; margin-top: 4px; }
+
+  /* CTA final */
+  .cta-band { padding: 56px 0; }
+  .cta-band__sun { width: 84px; height: 84px; margin-bottom: 18px; }
+  .cta-band .display { font-size: 38px; }
+  .cta-band p { font-size: 16px; margin-bottom: 24px; }
+  .cta-band .btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .seg-grid { margin: 0 -20px; padding: 4px 20px 14px; scroll-padding-left: 20px; }
+  .seg-grid--3 { margin: 0; padding: 0; }
+  .seg-grid--3 .seg-card .linkcard__go { justify-self: start; }
+  .cta-band .btn { display: none; }
+  .cta-band p { margin-bottom: 0; }
+  .lp-hero .lead { margin-bottom: 0; }
+  .lp-hero .stats { margin-top: 24px; }
+}
