@@ -56,3 +56,109 @@ document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener(
   f.allowFullscreen = true;
   btn.replaceWith(f);
 }));
+
+/* ---------- Quiz de prospecção ---------- */
+(function () {
+  const form = document.getElementById('quiz');
+  if (!form) return;
+
+  const NEEDS = {
+    impresso: {
+      label: 'Material impresso',
+      q: 'Que tipo de material impresso?',
+      opts: ['Folder / panfleto', 'Cardápio', 'Embalagem / rótulo', 'PDV e sinalização de loja', 'Papelaria / cartão de visita', 'Outro']
+    },
+    online: {
+      label: 'Material online',
+      q: 'O que você precisa no online?',
+      opts: ['Gestão de redes sociais', 'Anúncios pagos (Meta / Google)', 'Campanha de lançamento', 'Vídeos e reels', 'E-mail marketing', 'Outro']
+    },
+    estrategia: {
+      label: 'Estratégia',
+      q: 'Onde a estratégia está pegando?',
+      opts: ['Posicionamento e identidade da marca', 'Plano de marketing e campanhas', 'Vendas não acompanham o investimento', 'Lançamento de produto ou loja', 'Não sei por onde começar']
+    },
+    mediakit: {
+      label: 'Media kit',
+      q: 'Para que você vai usar o media kit?',
+      opts: ['Fechar patrocínios', 'Apresentar a empresa a parceiros', 'Vender espaço publicitário', 'Perfil de influenciador / creator', 'Outro']
+    },
+    site: {
+      label: 'Site',
+      q: 'Que tipo de site você precisa?',
+      opts: ['Site institucional', 'Loja virtual (e-commerce)', 'Landing page de campanha', 'Refazer o site atual', 'Outro']
+    }
+  };
+
+  const steps = [...form.querySelectorAll('.quiz__step')];
+  const stepNum = document.getElementById('quiz-step');
+  const bar = document.getElementById('quiz-bar');
+  const back = document.getElementById('quiz-back');
+  const q2 = document.getElementById('quiz-q2');
+  const opts2 = document.getElementById('quiz-opts2');
+  const sum = document.getElementById('quiz-sum');
+  const state = { need: null, detail: null, step: 1 };
+
+  function go(n, init) {
+    state.step = n;
+    if (!init) form.classList.add('is-started');
+    steps.forEach(s => s.classList.toggle('is-on', +s.dataset.step === n));
+    stepNum.textContent = n;
+    bar.style.width = (n / 3 * 100) + '%';
+    back.hidden = n === 1;
+    const first = steps[n - 1].querySelector('button, input');
+    if (first && n > 1) first.focus({ preventScroll: true });
+  }
+
+  function mark(container, btn) {
+    container.querySelectorAll('.quiz__opt').forEach(b => b.classList.toggle('is-picked', b === btn));
+  }
+
+  form.querySelectorAll('[data-need]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.need = btn.dataset.need;
+      mark(steps[0], btn);
+      const n = NEEDS[state.need];
+      q2.textContent = n.q;
+      opts2.innerHTML = '';
+      n.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz__opt quiz__opt--text';
+        b.textContent = o;
+        b.addEventListener('click', () => {
+          state.detail = o;
+          mark(opts2, b);
+          sum.innerHTML = '';
+          [n.label, o].forEach(t => { const c = document.createElement('span'); c.textContent = t; sum.appendChild(c); });
+          setTimeout(() => go(3), 180);
+        });
+        opts2.appendChild(b);
+      });
+      setTimeout(() => go(2), 180);
+    });
+  });
+
+  back.addEventListener('click', () => go(Math.max(1, state.step - 1)));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = form.nome.value.trim();
+    const empresa = form.empresa.value.trim();
+    if (!nome) { form.nome.focus(); form.nome.classList.add('is-err'); return; }
+    form.nome.classList.remove('is-err');
+    const msg = [
+      'Olá, Luan! Fiz o diagnóstico no seu site.',
+      '',
+      '• O que falta no meu marketing: ' + NEEDS[state.need].label,
+      '• Mais especificamente: ' + state.detail,
+      '• Nome: ' + nome,
+      empresa ? '• Empresa: ' + empresa : null,
+      '',
+      'Quero conversar sobre isso!'
+    ].filter(l => l !== null).join('\n');
+    window.open('https://wa.me/5591985548357?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  go(1, true);
+})();
