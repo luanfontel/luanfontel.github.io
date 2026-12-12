@@ -602,3 +602,6 @@ mark {
   .quiz__kicker { font-size: 10px; letter-spacing: .14em; }
   .quiz__kicker .quiz__steps-txt { display: none; }
 }
+/* quiz no topo do hero, título logo abaixo */
+.hero .quiz { margin: 0 0 48px; }
+@media (max-width: 600px) { .hero .quiz { margin: 0 -4px 36px; } }
