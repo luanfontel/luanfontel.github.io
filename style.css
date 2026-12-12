@@ -643,3 +643,19 @@ mark {
   .quiz__case { flex-basis: 74%; }
   .quiz__me img { width: 56px; height: 56px; }
 }
+
+/* Quiz · perfis no Instagram */
+.quiz__igs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.quiz__ig {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--cream);
+  background: rgba(240, 234, 222, .07); border: 1px solid rgba(240, 234, 222, .18);
+  transition: border-color .2s, background .2s;
+}
+.quiz__ig:hover { border-color: var(--sun); background: rgba(249, 180, 16, .12); }
+.quiz__igico { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--green); }
+.quiz__igico svg { width: 18px; height: 18px; }
+.quiz__ig > span:last-child { min-width: 0; }
+.quiz__ig strong { display: block; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quiz__ig small { display: block; font-size: 12px; color: var(--sun); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { .quiz__igs { grid-template-columns: minmax(0, 1fr); } }

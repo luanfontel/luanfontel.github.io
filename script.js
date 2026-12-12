@@ -152,7 +152,7 @@ document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener(
     camisa: { img: BH + 'e50268236773163.Y3JvcCw0NTQ5LDM1NTgsMjQ3LDQ5NQ.png', tag: 'Esporte · Grêmio', t: 'Criei uma camisa do Grêmio para o Projeto Consciência Negra', href: 'https://www.behance.net/gallery/236773163/Gremio-FBPA-Projeto-Conciencia-Negra' },
     gremio: { img: 'https://gremio.net/assets_site/img/conexaoconsular/header-img.png', tag: 'Esporte · Grêmio', t: 'Trabalhei no Grêmio: Portal do Grêmio e Conexão Consular', href: 'segmentos/esporte/' },
     netmak: { img: BH + 'cc8b60154107951.Y3JvcCwxMDMwLDgwNiw0NjEsNTM1MQ.png', tag: 'Indústria · Netmak', t: 'Marketing de uma das maiores empresas de empilhadeiras do país', href: 'segmentos/industria/' },
-    sicredi: { img: 'https://www.sicredi.com.br/media/produtos/filer_public/2025/03/27/banner.png', tag: 'Cooperativismo · Sicredi', t: 'Campanha finalista do Top de Marketing ADVB/RS', href: 'segmentos/cooperativismo/' },
+    sicredi: { img: 'https://www.sicredi.com.br/media/coop/filer_public/2025/07/01/dsc_7029.jpg', tag: 'Cooperativismo · Sicredi Confiança', t: 'Finalista do Top de Marketing ADVB/RS 2025 com o case do novo nome', href: 'https://www.sicredi.com.br/coop/confianca/noticias/noticias/sicredi-confianca-e-finalista-do-top-de-marketing-advbrs-2025-com-case-sobre-o-novo-nome/' },
     via: { img: 'https://i.ytimg.com/vi/ArCfg8DJbcU/hqdefault.jpg', tag: 'Varejo · Via Atacadista', t: 'Lançamento de atacarejo em Chapecó (SC)', href: 'segmentos/varejo/' }
   };
   const ORDER = {
