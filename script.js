@@ -102,9 +102,12 @@ document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener(
   function go(n, init) {
     state.step = n;
     if (!init) form.classList.add('is-started');
+    if (!init && form.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    }
     steps.forEach(s => s.classList.toggle('is-on', +s.dataset.step === n));
     stepNum.textContent = n;
-    bar.style.width = (n / 3 * 100) + '%';
+    bar.style.width = (n / steps.length * 100) + '%';
     back.hidden = n === 1;
     const first = steps[n - 1].querySelector('button, input');
     if (first && n > 1) first.focus({ preventScroll: true });
@@ -131,6 +134,7 @@ document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener(
           mark(opts2, b);
           sum.innerHTML = '';
           [n.label, o].forEach(t => { const c = document.createElement('span'); c.textContent = t; sum.appendChild(c); });
+          renderAbout(n, o);
           setTimeout(() => go(3), 180);
         });
         opts2.appendChild(b);
@@ -140,6 +144,45 @@ document.querySelectorAll(".video__play").forEach((btn) => btn.addEventListener(
   });
 
   back.addEventListener('click', () => go(Math.max(1, state.step - 1)));
+  document.getElementById('quiz-next').addEventListener('click', () => go(4));
+
+  /* Passo 3: quem é o Luan, com cases na ordem que mais conversa com a necessidade */
+  const BH = 'https://mir-s3-cdn-cf.behance.net/projects/808/';
+  const CASES = {
+    camisa: { img: BH + 'e50268236773163.Y3JvcCw0NTQ5LDM1NTgsMjQ3LDQ5NQ.png', tag: 'Esporte · Grêmio', t: 'Criei uma camisa do Grêmio para o Projeto Consciência Negra', href: 'https://www.behance.net/gallery/236773163/Gremio-FBPA-Projeto-Conciencia-Negra' },
+    gremio: { img: 'https://gremio.net/assets_site/img/conexaoconsular/header-img.png', tag: 'Esporte · Grêmio', t: 'Trabalhei no Grêmio: Portal do Grêmio e Conexão Consular', href: 'segmentos/esporte/' },
+    netmak: { img: BH + 'cc8b60154107951.Y3JvcCwxMDMwLDgwNiw0NjEsNTM1MQ.png', tag: 'Indústria · Netmak', t: 'Marketing de uma das maiores empresas de empilhadeiras do país', href: 'segmentos/industria/' },
+    sicredi: { img: 'https://www.sicredi.com.br/media/produtos/filer_public/2025/03/27/banner.png', tag: 'Cooperativismo · Sicredi', t: 'Campanha finalista do Top de Marketing ADVB/RS', href: 'segmentos/cooperativismo/' },
+    via: { img: 'https://i.ytimg.com/vi/ArCfg8DJbcU/hqdefault.jpg', tag: 'Varejo · Via Atacadista', t: 'Lançamento de atacarejo em Chapecó (SC)', href: 'segmentos/varejo/' }
+  };
+  const ORDER = {
+    impresso: ['camisa', 'netmak', 'via', 'sicredi', 'gremio'],
+    online: ['via', 'gremio', 'sicredi', 'camisa', 'netmak'],
+    estrategia: ['sicredi', 'netmak', 'via', 'gremio', 'camisa'],
+    mediakit: ['gremio', 'netmak', 'sicredi', 'camisa', 'via'],
+    site: ['gremio', 'sicredi', 'netmak', 'camisa', 'via']
+  };
+  const intro = document.getElementById('quiz-intro');
+  const casesBox = document.getElementById('quiz-cases');
+
+  function renderAbout(n, detail) {
+    intro.innerHTML = '';
+    intro.append('Você precisa de ');
+    const b = document.createElement('b'); b.textContent = n.label.toLowerCase() + ' · ' + detail.toLowerCase(); intro.append(b);
+    intro.append('. Antes de seguir, veja quem vai cuidar disso:');
+    casesBox.innerHTML = '';
+    ORDER[state.need].forEach(k => {
+      const c = CASES[k];
+      const a = document.createElement('a');
+      a.className = 'quiz__case'; a.href = c.href; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<span class="quiz__caseimg"><img alt="" loading="lazy"></span><span class="quiz__casetag"></span><strong></strong>';
+      a.querySelector('img').src = c.img;
+      a.querySelector('.quiz__casetag').textContent = c.tag;
+      a.querySelector('strong').textContent = c.t;
+      casesBox.appendChild(a);
+    });
+    casesBox.scrollLeft = 0;
+  }
 
   form.addEventListener('submit', e => {
     e.preventDefault();
